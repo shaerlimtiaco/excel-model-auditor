@@ -1,0 +1,32 @@
+name: tests
+
+# Run on every push and every pull request.
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install the package and test tools
+        run: pip install -e ".[dev]"
+
+      - name: Check code style (Ruff)
+        run: |
+          ruff check src tests make_sample.py
+          ruff format --check src tests make_sample.py
+
+      - name: Run the tests
+        run: pytest
