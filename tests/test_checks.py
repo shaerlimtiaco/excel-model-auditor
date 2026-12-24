@@ -64,7 +64,7 @@ def test_cli_exit_codes_and_csv(sample, tmp_path, capsys):
     out_csv = tmp_path / "findings.csv"
     assert main([str(sample), "--csv", str(out_csv)]) == 1
     lines = out_csv.read_text(encoding="utf-8").splitlines()
-    assert lines[0] == "check,sheet,cell,detail"
+    assert lines[0] == "check,sheet,cell,detail,root_cause"
     assert len(lines) == len(EXPECTED) + 1
     assert main([str(tmp_path / "missing.xlsx")]) == 2
     assert "not found" in capsys.readouterr().err

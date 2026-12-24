@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from openpyxl.formula import Tokenizer
 from openpyxl.formula.tokenizer import Token
 from openpyxl.utils import column_index_from_string
+from openpyxl.utils.cell import coordinate_from_string
 
 ERROR_VALUES = {"#NULL!", "#DIV/0!", "#VALUE!", "#REF!", "#NAME?", "#NUM!", "#N/A"}
 
@@ -27,6 +28,12 @@ class Finding:
     sheet: str
     cell: str
     detail: str
+
+
+def cell_sort_key(coordinate):
+    """Sort cells by row, then column, so E2 comes before E10."""
+    col_letters, row = coordinate_from_string(coordinate)
+    return row, column_index_from_string(col_letters)
 
 
 def is_formula(value):
